@@ -2,6 +2,10 @@ let userInput=document.getElementById("date");
 userInput.max =new Date().toISOString().split("T")[0];
 let result =document.getElementById("result");
 function calculateAge(){
+  if (userInput.value === "") {
+  result.innerHTML = "Please select your date of birth.";
+  return;
+}
   let birthDay = new Date(userInput.value);
   
   let d1=birthDay.getDate();
@@ -34,7 +38,23 @@ function calculateAge(){
       m3=11;
       y3--;
     }
-    result.innerHTML =`You are<span> ${y3} </span>year,<span> ${m3} </span> months and<span> ${d3} </span>days old.`;
+    //*result.innerHTML =`You are<span> ${y3} </span>year,<span> ${m3} </span> months and<span> ${d3} </span>days old.`;
+    result.innerHTML = `
+  <div class="result-card">
+    <h2>${y3}</h2>
+    <h3>Years</h3>
+  </div>
+
+  <div class="result-card">
+    <h2>${m3}</h2>
+    <h3>Months</h3>
+  </div>
+
+  <div class="result-card">
+    <h2>${d3}</h2>
+    <h3>Days</h3>
+  </div>
+`;
 }
 function getDaysInMonth(year,month) {
   return new Date(year,month,0).getDate();
