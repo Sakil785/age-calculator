@@ -40,6 +40,10 @@ function calculateAge(){
     }
    
 	result.innerHTML =`
+	<div class="result-card">
+  <h2>${y3}</h2>
+  <h3>Years</h3>
+</div>
   <div class="result-card">
     <h2>${m3}</h2>
     <h3>Months</h3>
