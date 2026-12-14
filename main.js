@@ -1,17 +1,13 @@
 let userInput=document.getElementById("date");
-userInput.max =new Date().toISOString().split("T")[0];
+let t = new Date();
+userInput.max = `${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,"0")}-${String(t.getDate()).padStart(2,"0")}`;
 let result =document.getElementById("result");
 function calculateAge(){
   if (userInput.value === "") {
   result.innerHTML = "Please select your date of birth.";
   return;
 }
-  let birthDay = new Date(userInput.value);
-  
-  let d1=birthDay.getDate();
-  let m1 = birthDay.getMonth() + 1;
-  let y1=birthDay.getFullYear();
-
+let [y1, m1, d1] = userInput.value.split("-").map(Number);
   let today = new Date();
   
   let d2 = today.getDate();
@@ -32,18 +28,18 @@ function calculateAge(){
     }
     else{
       m3--;
-      d3 = getDaysInMonth(y1,m1)+d2-d1;
+      d3 = getDaysInMonth(y2, m2 - 1) + d2 - d1;
     }
     if(m3<0){
       m3=11;
       y3--;
     }
-   
-	result.innerHTML =`
-	<div class="result-card">
-  <h2>${y3}</h2>
-  <h3>Years</h3>
-</div>
+    
+    result.innerHTML =`<div class="result-card">
+    <h2>${y3}</h2>
+    <h3>Years</h3>
+  </div>
+
   <div class="result-card">
     <h2>${m3}</h2>
     <h3>Months</h3>

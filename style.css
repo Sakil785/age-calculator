@@ -91,7 +91,6 @@
 }
 
 @media (max-width: 600px) {
-
   .calculator {
     width: 95%;
     margin: 12% auto;
@@ -147,10 +146,6 @@
     font-size: 17px;
   }
 }
-  #result {
-    font-size: 22px;
-  }
-}
 
 #result {
   display: grid;
@@ -186,3 +181,5 @@
   height: 55px;
   padding: 10px;
 }
+
+  
